@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The lower endpoints n = 1 and r = 2 are included. The bound on r provides the distinguished root.",
+      "clause": "domain-and-root",
+      "conclusion": "At each admissible dimension and register count, both existential statements use the same Dicke operator.",
+      "definitions": "Fin n indexes the local standard basis and Fin r numbers the r tensor registers from zero.",
+      "dependencies": "The root is the first register in the manuscript and has value zero in Fin r. The tensor and pair matrices share Fin n.",
+      "hypotheses": "The inequalities 1 ≤ n and 2 ≤ r precede the universally quantified real array and its upper-triangular inequalities.",
+      "nonvacuity": "There is an admissible pair at n = 1 and r = 2, and the all-zero coefficient array meets its premises.",
+      "quantifiers": "The proposition universally binds the natural dimensions n and r before taking any extension witness.",
+      "scope_and_credit": "Gulati, Nechita and Park, Question 8.20 and Definition 8.1, give the local tensor dimension and r ≥ 2 comparison. The root uses the first register.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n = 1 the off-diagonal case disappears. Vanishing upper-triangular coefficients and singular operators are allowed.",
+      "clause": "dicke-coefficients",
+      "conclusion": "The rank-one terms use the complex conjugate in the second factor, producing the exact Dicke operator prescribed on each edge.",
+      "definitions": "The diagonal vector has one coefficient equal to one. The off-diagonal vector has two equal real coefficients 1/√2.",
+      "dependencies": "The operator uses the standard product basis and the two-particle Dicke vectors before either extension predicate is evaluated.",
+      "hypotheses": "Each contributing coefficient Y i j is nonnegative. The sum neither reads the lower triangle nor fixes the coefficient sum.",
+      "nonvacuity": "The zero family represents the zero operator. A single positive diagonal coefficient gives a nonzero Dicke operator.",
+      "quantifiers": "The real array is arbitrary, with nonnegativity tested for all i, j in Fin n satisfying i ≤ j.",
+      "scope_and_credit": "The paper §2.3, p. 11, lines 601–623 defines the exact normalized Dicke vectors and nonnegative unnormalized operator cone.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When r = 2 there is one empty complement assignment, so the partial trace keeps the full ordered pair matrix.",
+      "clause": "unnormalized-marginal",
+      "conclusion": "The resulting n² by n² matrix is the marginal compared with the same prescribed Dicke operator on each required edge.",
+      "definitions": "The fill function inserts the two ordered local labels and uses one common complement index for the row and the column.",
+      "dependencies": "This is the entry formula of upstream edgeMarginal through the ordered edge split and partialTraceRight.",
+      "hypotheses": "Distinct edge endpoints are supplied by each extension predicate. Ordinary partial trace has no dimension factor.",
+      "nonvacuity": "The zero matrix has zero marginal on every edge, matching the coefficient family allowed to vanish identically.",
+      "quantifiers": "For every ordered distinct edge and every two pair basis labels, the marginal sums over every complement basis label.",
+      "scope_and_credit": "Definition 8.1, p. 39, and §8.2, p. 42, prescribe the ordinary marginal of the positive extension with the indicated registers traced out.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A single leaf at r = 2 gives the identity leaf projector, while the full permutation average gives the ordinary two-particle symmetric projector.",
+      "clause": "bose-projectors",
+      "conclusion": "The two extension predicates sandwich their PSD matrix with the appropriate orthogonal support projector, encoding the subspace demanded by the paper.",
+      "definitions": "The averaged permutation matrices are the orthogonal projection to their joint fixed vectors. A singleton fixed set yields the symmetric leaf factor and the empty set yields the full symmetric tensor space.",
+      "dependencies": "The entrywise equality test x = fun i => y (σ i) gives the permutation matrix. Averaging over the subgroup is self-adjoint and idempotent because inverse and composition preserve that subgroup.",
+      "hypotheses": "Every admissible r has a nonempty finite permutation group, including the identity in both the singleton-root and empty-fixed-set cases.",
+      "nonvacuity": "The group average has a positive cardinal denominator and always fixes the tensor with every register equal to one common local basis vector.",
+      "quantifiers": "The finite average ranges over all permutations of the r tensor registers fixing each specified register pointwise.",
+      "scope_and_credit": "Definition 8.1 and Section 8.2 specify leaf and full Bose support, respectively. The explicit permutation average represents their orthogonal projections.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For r = 2 both singleton cuts remain. The empty and full sets are covered mathematically by ordinary PSD and full transposition.",
+      "clause": "all-ppt-cuts",
+      "conclusion": "Both types of extension require all these inequalities on their respective single extension matrix.",
+      "definitions": "Partial transpose interchanges the row and column standard basis labels at exactly the sites selected by S.",
+      "dependencies": "The Finset piecewise arguments implement partialTransposeOn entrywise. Both extension predicates call gnpDickeFullyPPT.",
+      "hypotheses": "The extension predicates also impose ordinary positive semidefiniteness on the original E or F.",
+      "nonvacuity": "All cut matrices vanish for the zero witness and satisfy the inequalities by positive semidefiniteness of zero.",
+      "quantifiers": "For every finite subset S of the r registers, the Lean definition demands the PSD test whenever S is nonempty and proper.",
+      "scope_and_credit": "Definition 8.1 and §8.2 both explicitly require PPT across all bipartitions of the original register systems.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Exactly two registers means one root–leaf pair and a single leaf, whose leaf projector is the identity.",
+      "clause": "star-support-and-edges",
+      "conclusion": "The first existential statement asks for one matrix satisfying the support, root–leaf marginal and full PPT conditions simultaneously.",
+      "definitions": "The uniform permutations fixing the root give the orthogonal projector onto the root factor times the symmetric leaf space.",
+      "dependencies": "The predicate uses the ordered marginal, the singleton-root permutation filter and the common full PPT condition.",
+      "hypotheses": "The witness on the full tensor power is PSD, obeys the two-sided leaf projector equality, and passes every PPT cut.",
+      "nonvacuity": "The zero witness satisfies the support equation, all edge marginals and all PPT constraints when the coefficients vanish.",
+      "quantifiers": "Every leaf distinct from the fixed root has the same required marginal in the star predicate.",
+      "scope_and_credit": "Definition 8.1 (p. 39) takes the root tensor the symmetric leaf space and each root-leaf marginal equal to rho.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For r = 2 the full projector imposes symmetry of the pair even though the star leaf projector alone is the identity.",
+      "clause": "complete-support-and-edges",
+      "conclusion": "The second existential statement asks for a matrix meeting global support, all edge marginals and all PPT cuts at once.",
+      "definitions": "With an empty fixed set, the projector averages all register permutations and projects onto the full Bose subspace.",
+      "dependencies": "The complete predicate reuses the actual partial trace and PPT definitions. Ordered edges are compatible with the pair symmetry of the Dicke operator.",
+      "hypotheses": "The extension matrix is PSD and satisfies the global two-sided projector equality and all standard-basis PPT cuts.",
+      "nonvacuity": "The zero witness satisfies the full-projector sandwich as well as every marginal and PPT constraint at zero weights.",
+      "quantifiers": "The complete graph requires the marginal equality for every ordered pair of distinct registers.",
+      "scope_and_credit": "Section 8.2 and Figure 5 (p. 42) require the full Bose subspace and the same marginal on every complete graph edge.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The full statement retains dimension one, two registers and zero or singular Dicke operators.",
+      "clause": "equality-of-cones",
+      "conclusion": "Lean writes star existence iff complete-graph existence, which expresses equality with the two cone names in the source display in either order.",
+      "definitions": "Membership in each restricted cone is the existence of a matrix meeting the associated extension predicate for the prescribed Dicke operator.",
+      "dependencies": "The separately recorded upstream result calls the same matrix witness in each direction. The target compares the two existence predicates.",
+      "hypotheses": "The shared hypotheses are positive local dimension, at least two registers and arbitrary nonnegative upper-triangular real weights.",
+      "nonvacuity": "The zero operator lies in both cones. The equivalence itself leaves membership of any given nonzero operator conditional on an extension.",
+      "quantifiers": "The equivalence is asserted for each admissible n, r and coefficient array separately and compares two independent existence quantifiers.",
+      "scope_and_credit": "Gulati, Nechita and Park pose Question 8.20 on p. 48. The pinned DickeExtension.result settles the complete Dicke case in the positive direction.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "dee913fdec261980dc9a2bbaf972b50f00d383cd489943a1ef4017073f7653db",
+  "repository": "lean4human/L4H-20261210-192311-6871-GNPDickeExtensionCones",
+  "reviewer_operation": "site-review-cTddgW2K-CvbnkFZDPKDMj3LbCFPpPxk-aIvOOHbTwQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The recovered arXiv:2509.15201v4 PDF and its fixed text establish the original author byline (p. 1), the full question and its context (p. 48, lines 3019–3031), the Dicke cone (§2.3, p. 11, lines 601–623), star extendibility (Definition 8.1, p. 39, lines 2332–2354) and complete extendibility (§8.2, p. 42, lines 2581–2602). These eight clauses cover the universal domain, Dicke weights and operator, exact ordinary partial trace, the symmetric projector, every nonempty proper PPT cut, both graph predicates and the equivalence of their existential membership predicates. The two nontrivial related questions, 8.7 and 8.21, have their own original question text and remain separate. The revised display includes r ≥ 2, and both decoded language versions match the frozen manuscript and fixed Lean target.",
+  "source_digest": "3b5c5c79bcbe44eb89fe0ef13e51d8dcdf8670b9a8a4020a033b9d817dac6b0c",
+  "target_id": "proposition"
+}
