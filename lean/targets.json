@@ -14,14 +14,14 @@
       "kind": "open-question",
       "reading": {
         "en": {
-          "statement": "For mixtures of Dicke states, is the fully PPT Bose extension cone for the complete graph $\\mathcal K_r$ equal to the corresponding $r-1$-leaf star extension cone for every local dimension $n\\ge 1$ and every $r\\ge 2$? In the notation of Question 8.20, determine whether\n$$\n\\mathsf{PPTBExt}_{n}^{(\\mathcal K_r)}=\\mathsf{PPTBExt}_{n}^{(r-1)}.\n$$\nEquivalently, for every coefficient family in the assumptions, does $\\rho$ admit a fully PPT star extension exactly when it admits a fully PPT complete-graph extension?",
+          "statement": "For mixtures of Dicke states, is the fully PPT Bose extension cone for the complete graph $\\mathcal K_r$ equal to the corresponding $r-1$-leaf star extension cone for every local dimension $n\\ge 1$ and every $r\\ge 2$? In the notation of Question 8.20, determine whether\n$$\n\\mathsf{PPTBExt}_{n}^{(\\mathcal K_r)}\n=\n\\mathsf{PPTBExt}_{n}^{(r-1)},\\qquad r\\ge 2.\n$$\nEquivalently, for every coefficient family in the assumptions, does $\\rho$ admit a fully PPT star extension exactly when it admits a fully PPT complete-graph extension?",
           "title": "Gulati–Nechita–Park Question 8.20 on Dicke-state extension cones",
-          "value": "The equality identifies the two extension criteria on the whole Dicke cone at each common register count. The proof uses the same positive operator in each direction, retaining its partial-transpose inequalities."
+          "value": "On the Dicke cone, the equality makes complete-graph and star extension feasibility equivalent at each common register count. The cited proof uses the same positive operator in both directions and preserves every partial-transpose inequality."
         },
         "zh": {
-          "statement": "对任意局部维数 $n\\ge1$ 和寄存器数 $r\\ge2$，Dicke 态混合物在完全图 $\\mathcal K_r$ 上的全 PPT 玻色扩张锥，是否等于有 $r-1$ 个叶节点的星形图所对应的扩张锥？用原文第 8.20 问的记号，所问等式为\n$$\n\\mathsf{PPTBExt}_{n}^{(\\mathcal K_r)}=\\mathsf{PPTBExt}_{n}^{(r-1)}.\n$$\n也就是说，对每组满足假设的系数，$\\rho$ 存在全 PPT 星形扩张是否等价于它存在全 PPT 完全图扩张？",
+          "statement": "对任意局部维数 $n\\ge1$ 和寄存器数 $r\\ge2$，Dicke 态混合物在完全图 $\\mathcal K_r$ 上的全 PPT 玻色扩张锥，是否等于有 $r-1$ 个叶节点的星形图所对应的扩张锥？用原文第 8.20 问的记号，所问等式为\n$$\n\\mathsf{PPTBExt}_{n}^{(\\mathcal K_r)}\n=\n\\mathsf{PPTBExt}_{n}^{(r-1)},\\qquad r\\ge 2.\n$$\n也就是说，对每组满足假设的系数，$\\rho$ 存在全 PPT 星形扩张是否等价于它存在全 PPT 完全图扩张？",
           "title": "Gulati–Nechita–Park 第 8.20 问：Dicke 态的扩张锥",
-          "value": "该等式说明在同一寄存器数下，两种扩张判据在整个 Dicke 锥上一致。两个方向均可沿用同一个半正定算子，因此各部分转置不等式同时保留。"
+          "value": "在 Dicke 锥上，该等式说明对每个共同的寄存器数，完全图扩张与星形扩张的可行性等价。所引证明在两个方向均沿用同一个半正定算子，保留每个部分转置不等式。"
         }
       },
       "source": {
@@ -30,11 +30,11 @@
           "Ion Nechita",
           "Sang-Jun Park"
         ],
-        "locator": "Section 8, Question 8.20, equality of the complete-graph and star fully PPT Bose extension cones for mixtures of Dicke states.",
+        "locator": "arXiv:2509.15201v4, Section 8, Question 8.20 (HTML anchor #S8.Thmtheorem20).",
         "path": "README.md",
-        "prior_credit": "Gulati, Nechita and Park posed the equality. The marginal-to-global Bose support mechanism is credited to Hansenne, Xu, Kraft and Gühne, arXiv:2108.02732v1, p. 4 and Appendix D, Lemma 8. The fixed TrureTuring declaration proves the equivalence on the entire unnormalized Dicke cone.",
-        "revision": "b2590bb3a1a272ba20c4a5e3bbb783bfea23b4b7",
-        "sha256": "dda2c730fecd43991a5dfd57f3987ec1fbe5dae8d2bc4ff668e2a84e579bbc1b"
+        "prior_credit": "Gulati, Nechita and Park posed the Dicke-state question in arXiv:2509.15201v4. The marginal-to-global Bose support argument is credited to Hansenne, Xu, Kraft and Gühne (arXiv:2108.02732v1, p. 4 and Appendix D, Lemma 8, p. 12). TrureTuring’s DickeExtension.result at commit 5f1bb01d92f79c036c93b564d2a7931573620ef4 proves the full Dicke-cone equivalence (lines 689–713).",
+        "revision": "66b0b787045471a61e271abb8397017355fca4c5",
+        "sha256": "3b5c5c79bcbe44eb89fe0ef13e51d8dcdf8670b9a8a4020a033b9d817dac6b0c"
       },
       "state": "preparing",
       "target_digest": "20708a72e549d0f8df43682fa717fde5b0ae7827b61106e0879ba16f0f2979cb"
