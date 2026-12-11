@@ -45,8 +45,17 @@ private theorem dicke_average_eq {n r : ℕ} {G : Type} [Fintype G]
   change _ = Finset.expect Finset.univ matrices x y
   rw [havg, hcard]
   simp only [Matrix.smul_apply, Matrix.sum_apply, smul_eq_mul, matrices, dicke_perm_apply]
-  rw [e.sum_comp (fun σ : ↥s => if x = y ∘ σ.val then (1 : ℂ) else 0),
-    huniv, Finset.sum_attach, div_eq_mul_inv]
+  let weight : Equiv.Perm (Fin r) → ℂ :=
+    fun σ => if x = y ∘ σ then 1 else 0
+  have hsum : (∑ g : G, weight (e g).val) = ∑ σ ∈ s, weight σ := by
+    calc
+      (∑ g : G, weight (e g).val) = ∑ σ : ↥s, weight σ.val :=
+        e.sum_comp (fun σ : ↥s => weight σ.val)
+      _ = ∑ σ ∈ s.attach, weight σ.val := by rw [huniv]
+      _ = ∑ σ ∈ s, weight σ := Finset.sum_attach s weight
+  change (∑ σ ∈ s, weight σ) / (s.card : ℂ) =
+    (s.card : ℂ)⁻¹ * (∑ g : G, weight (e g).val)
+  rw [hsum, div_eq_mul_inv]
   exact mul_comm _ _
 
 private theorem dicke_leaf_projector {n r : ℕ} (root : Fin r) :
