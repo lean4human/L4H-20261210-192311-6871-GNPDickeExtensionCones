@@ -1,0 +1,119 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For mixtures of Dicke states, is the fully PPT Bose extension cone for the complete graph $\\mathcal K_r$ equal to the corresponding $r-1$-leaf star extension cone for every local dimension $n\\ge 1$ and every $r\\ge 2$? In the notation of Question 8.20, determine whether",
+      "id": "domain-and-root",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n r : ℕ), 1 ≤ n → ∀ (hr : 2 ≤ r) (Y : Fin n → Fin n → ℝ),\n    (∀ i j, i ≤ j → 0 ≤ Y i j) →\n    let root : Fin r := ⟨0, by omega⟩\n    let ρ := gnpDickeOperator Y",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $n\\ge1$ and $r\\ge2$ be integers. In the standard basis of $\\mathbb C^n$, put $D_{ii}=e_i\\otimes e_i$ and $D_{ij}=(e_i\\otimes e_j+e_j\\otimes e_i)/\\sqrt2$ for $i<j$. For any real weights $Y_{ij}\\ge0$ indexed by $1\\le i\\le j\\le n$, put\n$$\n\\rho=\\sum_{1\\le i\\le j\\le n}Y_{ij}|D_{ij}\\rangle\\langle D_{ij}|.\n$$",
+      "id": "dicke-coefficients",
+      "lean_fragment": "noncomputable def gnpDickeVector {n : ℕ} (i j : Fin n) (x : Fin n × Fin n) : ℂ :=\n  if i = j then (if x = (i, i) then 1 else 0) else\n    (Real.sqrt 2 : ℂ)⁻¹ *\n      ((if x = (i, j) then 1 else 0) + (if x = (j, i) then 1 else 0))\n\nnoncomputable def gnpDickeOperator {n : ℕ} (Y : Fin n → Fin n → ℝ) :\n    GNPDickePairMatrix n :=\n  ∑ i, ∑ j, if i ≤ j then\n    (Y i j : ℂ) • Matrix.vecMulVec (gnpDickeVector i j) (star (gnpDickeVector i j)) else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The weights may all be zero. Use unnormalized operators and ordinary unnormalized partial traces.",
+      "id": "unnormalized-marginal",
+      "lean_fragment": "/-- Fill an ordered pair of registers and their complement in the standard tensor basis. -/\ndef gnpDickeFill {n r : ℕ} (a b : Fin r) (u : Fin n × Fin n)\n    (rest : {k : Fin r // k ≠ a ∧ k ≠ b} → Fin n) (k : Fin r) : Fin n :=\n  if ha : k = a then u.1 else\n    if hb : k = b then u.2 else rest ⟨k, ha, hb⟩\n\nnoncomputable def gnpDickeEdgeMarginal {n r : ℕ} (a b : Fin r)\n    (E : GNPDickeTensorMatrix n r) : GNPDickePairMatrix n := by\n  classical\n  exact fun u v => ∑ rest : ({k : Fin r // k ≠ a ∧ k ≠ b} → Fin n),\n    E (gnpDickeFill a b u rest) (gnpDickeFill a b v rest)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $\\Pi_k$ for the orthogonal projector onto $\\operatorname{Sym}^k(\\mathbb C^n)$ and designate register $1$ as the root.",
+      "id": "bose-projectors",
+      "lean_fragment": "/-- Average the permutation operators for the registers outside `fixed`. -/\nnoncomputable def gnpDickeBoseProjector {n r : ℕ} (fixed : Finset (Fin r)) :\n    GNPDickeTensorMatrix n r := by\n  classical\n  let permutations : Finset (Equiv.Perm (Fin r)) :=\n    Finset.univ.filter fun σ => ∀ i ∈ fixed, σ i = i\n  exact fun x y =>\n    (∑ σ ∈ permutations, if x = (fun i => y (σ i)) then (1 : ℂ) else 0) /\n      (permutations.card : ℂ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A fully PPT extension is positive semidefinite and its partial transpose in the standard tensor basis on every nonempty proper subset of the $r$ registers is positive semidefinite.",
+      "id": "all-ppt-cuts",
+      "lean_fragment": "def gnpDickePartialTranspose {n r : ℕ} (S : Finset (Fin r))\n    (E : GNPDickeTensorMatrix n r) : GNPDickeTensorMatrix n r :=\n  fun x y => E (S.piecewise y x) (S.piecewise x y)\n\ndef gnpDickeFullyPPT {n r : ℕ} (E : GNPDickeTensorMatrix n r) : Prop :=\n  ∀ S : Finset (Fin r), S.Nonempty → S ≠ Finset.univ → (gnpDickePartialTranspose S E).PosSemidef",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A star extension is a fully PPT operator $E$ on $(\\mathbb C^n)^{\\otimes r}$ such that $(I\\otimes\\Pi_{r-1})E(I\\otimes\\Pi_{r-1})=E$ and every root–leaf marginal equals $\\rho$.",
+      "id": "star-support-and-edges",
+      "lean_fragment": "def gnpDickeStarExtension {n r : ℕ} (root : Fin r) (ρ : GNPDickePairMatrix n)\n    (E : GNPDickeTensorMatrix n r) : Prop :=\n  let P := gnpDickeBoseProjector (n := n) {root}\n  E.PosSemidef ∧ P * E * P = E ∧\n    (∀ i : Fin r, root ≠ i → gnpDickeEdgeMarginal root i E = ρ) ∧ gnpDickeFullyPPT E",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A complete-graph extension is a fully PPT operator $F$ on the same space satisfying $\\Pi_r F\\Pi_r=F$ and having marginal $\\rho$ on every pair of distinct registers.",
+      "id": "complete-support-and-edges",
+      "lean_fragment": "def gnpDickeCompleteExtension {n r : ℕ} (ρ : GNPDickePairMatrix n)\n    (E : GNPDickeTensorMatrix n r) : Prop :=\n  let P := gnpDickeBoseProjector (n := n) (r := r) ∅\n  E.PosSemidef ∧ P * E * P = E ∧\n    (∀ a b : Fin r, a ≠ b → gnpDickeEdgeMarginal a b E = ρ) ∧ gnpDickeFullyPPT E",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\mathsf{PPTBExt}_{n}^{(\\mathcal K_r)}\n=\n\\mathsf{PPTBExt}_{n}^{(r-1)},\\qquad r\\ge 2.\n$$\nEquivalently, for every coefficient family in the assumptions, does $\\rho$ admit a fully PPT star extension exactly when it admits a fully PPT complete-graph extension?",
+      "id": "equality-of-cones",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n r : ℕ), 1 ≤ n → ∀ (hr : 2 ≤ r) (Y : Fin n → Fin n → ℝ),\n    (∀ i j, i ≤ j → 0 ≤ Y i j) →\n    let root : Fin r := ⟨0, by omega⟩\n    let ρ := gnpDickeOperator Y\n    (∃ E : GNPDickeTensorMatrix n r, gnpDickeStarExtension root ρ E) ↔\n      (∃ F : GNPDickeTensorMatrix n r, gnpDickeCompleteExtension ρ F)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-66b0b787045471a61e271abb8397017355fca4c5",
+  "reading": {
+    "en": {
+      "contribution": "The target states the exact equivalence of existence on the finite tensor spaces. This review matches the Dicke vectors, ordinary partial traces, projector sandwiches and all cuts to the frozen target.",
+      "credit": "Aabhas Gulati, Ion Nechita and Sang-Jun Park posed the question in arXiv:2509.15201v4. Hansenne, Xu, Kraft and Gühne supplied the prior support mechanism. The fixed TrureTuring DickeExtension.result gives the later formal solution.",
+      "motivation": "At a fixed register count the two graphs impose different patterns of two-register marginals and different Bose support conditions. Question 8.20 asks whether they select the same unnormalized Dicke mixtures under all PPT cuts.",
+      "statement": "For mixtures of Dicke states, is the fully PPT Bose extension cone for the complete graph $\\mathcal K_r$ equal to the corresponding $r-1$-leaf star extension cone for every local dimension $n\\ge 1$ and every $r\\ge 2$? In the notation of Question 8.20, determine whether\n$$\n\\mathsf{PPTBExt}_{n}^{(\\mathcal K_r)}\n=\n\\mathsf{PPTBExt}_{n}^{(r-1)},\\qquad r\\ge 2.\n$$\nEquivalently, for every coefficient family in the assumptions, does $\\rho$ admit a fully PPT star extension exactly when it admits a fully PPT complete-graph extension?",
+      "title": "Gulati–Nechita–Park Question 8.20 on Dicke-state extension cones"
+    },
+    "zh": {
+      "contribution": "冻结目标在实际有限张量空间上陈述完整的存在性等价。本审核将 Dicke 向量、通常偏迹、双侧玻色支撑投影和所有切分上的部分转置逐项对应到冻结定义。",
+      "credit": "Aabhas Gulati、Ion Nechita 与 Sang-Jun Park 在 arXiv:2509.15201v4 提出原问。Hansenne、Xu、Kraft 与 Gühne 给出从边缘到整体的对称支撑机制。TrureTuring 固定声明 DickeExtension.result 给出形式化解答。",
+      "motivation": "固定寄存器数后，星形图和完全图要求不同的二体边缘集合与玻色支撑。第 8.20 问询问在所有部分转置约束下，两者是否选出同一批未归一化的 Dicke 混合算子。",
+      "statement": "对任意局部维数 $n\\ge1$ 和寄存器数 $r\\ge2$，Dicke 态混合物在完全图 $\\mathcal K_r$ 上的全 PPT 玻色扩张锥，是否等于有 $r-1$ 个叶节点的星形图所对应的扩张锥？用原文第 8.20 问的记号，所问等式为\n$$\n\\mathsf{PPTBExt}_{n}^{(\\mathcal K_r)}\n=\n\\mathsf{PPTBExt}_{n}^{(r-1)},\\qquad r\\ge 2.\n$$\n也就是说，对每组满足假设的系数，$\\rho$ 存在全 PPT 星形扩张是否等价于它存在全 PPT 完全图扩张？",
+      "title": "Gulati–Nechita–Park 第 8.20 问：Dicke 态的扩张锥"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-192311-6871-GNPDickeExtensionCones",
+  "review_scope": {
+    "boundary_cases": "Dimension one, exactly two registers, and vanishing or singular weights remain in scope. Both predicates include ordinary positivity and every nonempty proper cut.",
+    "correspondence": {
+      "conclusion": "For each admissible input the target asserts star-extension existence if and only if complete-graph extension existence, the membership formulation of the stated cone equality.",
+      "correspondence": "The precise source clauses are frozen README substrings. Their Lean counterparts are verbatim substrings of the SHA-256-bound Target.lean.",
+      "definitions": "Dicke basis vectors and unnormalized real weights define the pair operator. The two graph predicates use genuine marginals, orthogonal support projectors and standard-basis partial transpose.",
+      "hypotheses": "The statement takes positive integral local dimension and at least two registers, with arbitrary nonnegative weights on the upper triangle including zero.",
+      "reviewer": "site-review-cTddgW2K-CvbnkFZDPKDMj3LbCFPpPxk-aIvOOHbTwQ",
+      "scope": "The external GNP arXiv v4 Question 8.20 is precisely the Dicke-mixture equality. Question 8.7 at p. 42 asks a separate sufficient witness lifting and its prescribed choice, and Question 8.21 at p. 48 asks strictness of the Parrilo hierarchy. The broader arbitrary-Bose comparison is outside this Dicke target.",
+      "source_statement": "The recovered arXiv:2509.15201v4 manuscript, p. 48, Question 8.20 (text lines 3019–3031), asks equality of complete-graph and star fully PPT Bose extension sets for mixtures of Dicke states, for every r ≥ 2."
+    },
+    "dependencies": "The frozen theorem uses Mathlib. The fixed upstream theorem uses the prior Bose support mechanism and preserves the same matrix and its PPT constraints.",
+    "domains": "Dimensions and counts are natural numbers. The local labels form Fin n, the registers form Fin r, the operator entries are complex and the weights are real.",
+    "nonvacuity": "The dimensions n = 1 and r = 2 and the zero coefficient array are admissible. At zero weights the zero extension witnesses both predicates.",
+    "preparer": "site-publication-66b0b787045471a61e271abb8397017355fca4c5",
+    "reviewer": "site-review-cTddgW2K-CvbnkFZDPKDMj3LbCFPpPxk-aIvOOHbTwQ",
+    "source_sha256": "3b5c5c79bcbe44eb89fe0ef13e51d8dcdf8670b9a8a4020a033b9d817dac6b0c",
+    "target_digest": "20708a72e549d0f8df43682fa717fde5b0ae7827b61106e0879ba16f0f2979cb"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Aabhas Gulati",
+      "Ion Nechita",
+      "Sang-Jun Park"
+    ],
+    "locator": "arXiv:2509.15201v4, Section 8, Question 8.20 (HTML anchor #S8.Thmtheorem20).",
+    "path": "README.md",
+    "prior_credit": "Gulati, Nechita and Park posed the Dicke-state question in arXiv:2509.15201v4. The marginal-to-global Bose support argument is credited to Hansenne, Xu, Kraft and Gühne (arXiv:2108.02732v1, p. 4 and Appendix D, Lemma 8, p. 12). TrureTuring’s DickeExtension.result at commit 5f1bb01d92f79c036c93b564d2a7931573620ef4 proves the full Dicke-cone equivalence (lines 689–713).",
+    "revision": "66b0b787045471a61e271abb8397017355fca4c5",
+    "sha256": "3b5c5c79bcbe44eb89fe0ef13e51d8dcdf8670b9a8a4020a033b9d817dac6b0c"
+  },
+  "source_digest": "3b5c5c79bcbe44eb89fe0ef13e51d8dcdf8670b9a8a4020a033b9d817dac6b0c",
+  "sources": {
+    "README.md": {
+      "sha256": "3b5c5c79bcbe44eb89fe0ef13e51d8dcdf8670b9a8a4020a033b9d817dac6b0c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators ComplexOrder\nopen Matrix\n\nabbrev GNPDickeTensorMatrix (n r : ℕ) := Matrix (Fin r → Fin n) (Fin r → Fin n) ℂ\nabbrev GNPDickePairMatrix (n : ℕ) := Matrix (Fin n × Fin n) (Fin n × Fin n) ℂ\n\nnoncomputable def gnpDickeVector {n : ℕ} (i j : Fin n) (x : Fin n × Fin n) : ℂ :=\n  if i = j then (if x = (i, i) then 1 else 0) else\n    (Real.sqrt 2 : ℂ)⁻¹ *\n      ((if x = (i, j) then 1 else 0) + (if x = (j, i) then 1 else 0))\n\nnoncomputable def gnpDickeOperator {n : ℕ} (Y : Fin n → Fin n → ℝ) :\n    GNPDickePairMatrix n :=\n  ∑ i, ∑ j, if i ≤ j then\n    (Y i j : ℂ) • Matrix.vecMulVec (gnpDickeVector i j) (star (gnpDickeVector i j)) else 0\n\n/-- Fill an ordered pair of registers and their complement in the standard tensor basis. -/\ndef gnpDickeFill {n r : ℕ} (a b : Fin r) (u : Fin n × Fin n)\n    (rest : {k : Fin r // k ≠ a ∧ k ≠ b} → Fin n) (k : Fin r) : Fin n :=\n  if ha : k = a then u.1 else\n    if hb : k = b then u.2 else rest ⟨k, ha, hb⟩\n\nnoncomputable def gnpDickeEdgeMarginal {n r : ℕ} (a b : Fin r)\n    (E : GNPDickeTensorMatrix n r) : GNPDickePairMatrix n := by\n  classical\n  exact fun u v => ∑ rest : ({k : Fin r // k ≠ a ∧ k ≠ b} → Fin n),\n    E (gnpDickeFill a b u rest) (gnpDickeFill a b v rest)\n\n/-- Average the permutation operators for the registers outside `fixed`. -/\nnoncomputable def gnpDickeBoseProjector {n r : ℕ} (fixed : Finset (Fin r)) :\n    GNPDickeTensorMatrix n r := by\n  classical\n  let permutations : Finset (Equiv.Perm (Fin r)) :=\n    Finset.univ.filter fun σ => ∀ i ∈ fixed, σ i = i\n  exact fun x y =>\n    (∑ σ ∈ permutations, if x = (fun i => y (σ i)) then (1 : ℂ) else 0) /\n      (permutations.card : ℂ)\n\ndef gnpDickePartialTranspose {n r : ℕ} (S : Finset (Fin r))\n    (E : GNPDickeTensorMatrix n r) : GNPDickeTensorMatrix n r :=\n  fun x y => E (S.piecewise y x) (S.piecewise x y)\n\ndef gnpDickeFullyPPT {n r : ℕ} (E : GNPDickeTensorMatrix n r) : Prop :=\n  ∀ S : Finset (Fin r), S.Nonempty → S ≠ Finset.univ → (gnpDickePartialTranspose S E).PosSemidef\n\ndef gnpDickeStarExtension {n r : ℕ} (root : Fin r) (ρ : GNPDickePairMatrix n)\n    (E : GNPDickeTensorMatrix n r) : Prop :=\n  let P := gnpDickeBoseProjector (n := n) {root}\n  E.PosSemidef ∧ P * E * P = E ∧\n    (∀ i : Fin r, root ≠ i → gnpDickeEdgeMarginal root i E = ρ) ∧ gnpDickeFullyPPT E\n\ndef gnpDickeCompleteExtension {n r : ℕ} (ρ : GNPDickePairMatrix n)\n    (E : GNPDickeTensorMatrix n r) : Prop :=\n  let P := gnpDickeBoseProjector (n := n) (r := r) ∅\n  E.PosSemidef ∧ P * E * P = E ∧\n    (∀ a b : Fin r, a ≠ b → gnpDickeEdgeMarginal a b E = ρ) ∧ gnpDickeFullyPPT E\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n r : ℕ), 1 ≤ n → ∀ (hr : 2 ≤ r) (Y : Fin n → Fin n → ℝ),\n    (∀ i j, i ≤ j → 0 ≤ Y i j) →\n    let root : Fin r := ⟨0, by omega⟩\n    let ρ := gnpDickeOperator Y\n    (∃ E : GNPDickeTensorMatrix n r, gnpDickeStarExtension root ρ E) ↔\n      (∃ F : GNPDickeTensorMatrix n r, gnpDickeCompleteExtension ρ F)\n",
+    "state": "preparing",
+    "target_digest": "20708a72e549d0f8df43682fa717fde5b0ae7827b61106e0879ba16f0f2979cb"
+  },
+  "target_id": "proposition"
+}

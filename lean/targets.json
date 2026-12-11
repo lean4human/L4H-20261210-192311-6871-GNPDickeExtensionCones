@@ -24,6 +24,30 @@
           "value": "在 Dicke 锥上，该等式说明对每个共同的寄存器数，完全图扩张与星形扩张的可行性等价。所引证明在两个方向均沿用同一个半正定算子，保留每个部分转置不等式。"
         }
       },
+      "review": {
+        "boundary_cases": "Dimension one, exactly two registers, and vanishing or singular weights remain in scope. Both predicates include ordinary positivity and every nonempty proper cut.",
+        "correspondence": {
+          "conclusion": "For each admissible input the target asserts star-extension existence if and only if complete-graph extension existence, the membership formulation of the stated cone equality.",
+          "correspondence": "The precise source clauses are frozen README substrings. Their Lean counterparts are verbatim substrings of the SHA-256-bound Target.lean.",
+          "definitions": "Dicke basis vectors and unnormalized real weights define the pair operator. The two graph predicates use genuine marginals, orthogonal support projectors and standard-basis partial transpose.",
+          "hypotheses": "The statement takes positive integral local dimension and at least two registers, with arbitrary nonnegative weights on the upper triangle including zero.",
+          "reviewer": "site-review-cTddgW2K-CvbnkFZDPKDMj3LbCFPpPxk-aIvOOHbTwQ",
+          "scope": "The external GNP arXiv v4 Question 8.20 is precisely the Dicke-mixture equality. Question 8.7 at p. 42 asks a separate sufficient witness lifting and its prescribed choice, and Question 8.21 at p. 48 asks strictness of the Parrilo hierarchy. The broader arbitrary-Bose comparison is outside this Dicke target.",
+          "source_statement": "The recovered arXiv:2509.15201v4 manuscript, p. 48, Question 8.20 (text lines 3019–3031), asks equality of complete-graph and star fully PPT Bose extension sets for mixtures of Dicke states, for every r ≥ 2."
+        },
+        "dependencies": "The frozen theorem uses Mathlib. The fixed upstream theorem uses the prior Bose support mechanism and preserves the same matrix and its PPT constraints.",
+        "domains": "Dimensions and counts are natural numbers. The local labels form Fin n, the registers form Fin r, the operator entries are complex and the weights are real.",
+        "evidence": {
+          "audit_sha256": "6783fec72ea7d43a1029799e5b21370529ee01c17994eaa2d292accfd5361742",
+          "owner_pull_request": 1,
+          "proposal_sha256": "dee913fdec261980dc9a2bbaf972b50f00d383cd489943a1ef4017073f7653db"
+        },
+        "nonvacuity": "The dimensions n = 1 and r = 2 and the zero coefficient array are admissible. At zero weights the zero extension witnesses both predicates.",
+        "preparer": "site-publication-66b0b787045471a61e271abb8397017355fca4c5",
+        "reviewer": "site-review-cTddgW2K-CvbnkFZDPKDMj3LbCFPpPxk-aIvOOHbTwQ",
+        "source_sha256": "3b5c5c79bcbe44eb89fe0ef13e51d8dcdf8670b9a8a4020a033b9d817dac6b0c",
+        "target_digest": "20708a72e549d0f8df43682fa717fde5b0ae7827b61106e0879ba16f0f2979cb"
+      },
       "source": {
         "authors": [
           "Aabhas Gulati",
@@ -36,7 +60,7 @@
         "revision": "66b0b787045471a61e271abb8397017355fca4c5",
         "sha256": "3b5c5c79bcbe44eb89fe0ef13e51d8dcdf8670b9a8a4020a033b9d817dac6b0c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "20708a72e549d0f8df43682fa717fde5b0ae7827b61106e0879ba16f0f2979cb"
     }
   }
